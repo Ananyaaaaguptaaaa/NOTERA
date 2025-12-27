@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating flowers -->
+  <div class="flowers">
+    <span>🌸</span><span>🌷</span><span>🌼</span><span>🌺</span><span>💐</span><span>🌸</span><span>🌼</span><span>🌺</span><span>💐</span><span>🌻</span><span>🌹</span>
+
+  </div>
+
+  <!-- Confetti -->
+  <div class="confetti hidden" id="confetti"></div>
+
+  <!-- Intro -->
+  <div class="intro" id="intro">
+    <h1>Notera</h1>
+    <p class="subtitle">my to do list</p>
+    <div class="arrow" onclick="openNotepad()">⬇</div>
+  </div>
+
+  <!-- Notepad -->
+  <div class="notepad hidden" id="notepad">
+    <h2 id="currentSectionTitle">📚 Study</h2>
+
+    <!-- Input -->
+    <div class="input-section">
+      <input type="text" id="taskInput" placeholder="Write a note...">
+      <textarea id="commentInput" placeholder="Add a comment..."></textarea>
+
+      <details>
+        <summary>⏰ Add reminder</summary>
+        <input type="date" id="dateInput">
+        <input type="time" id="timeInput">
+      </details>
+
+      <select id="colorSelect">
+        <option value="pink">🌸</option>
+        <option value="lavender">💜</option>
+        <option value="peach">🍑</option>
+        <option value="mint">🌿</option>
+      </select>
+
+      <button onclick="addTask()">＋</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="section-tabs">
+      <button onclick="switchSection('study')">📚 Study</button>
+      <button onclick="switchSection('personal')">🌷 Personal</button>
+      <button onclick="switchSection('ideas')">💡 Ideas</button>
+      <button onclick="showCompletion()">🎉 Completion</button>
+    </div>
+
+    <!-- Notes / Completion -->
+    <div class="notes" id="notes"></div>
+
+    <div class="completion hidden" id="completion">
+      <h3>✨ Overall Progress ✨</h3>
+      <p id="progressText">0% completed</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
